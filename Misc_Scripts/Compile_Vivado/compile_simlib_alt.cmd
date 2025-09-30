@@ -152,7 +152,7 @@ set xpm=%VIVADO_INSTALL%\ip\xpm
 vcom -work xpm -93 -quiet "%xpm%\xpm_VCOMP.vhd"
 vlog -quiet -work xpm ^
   "%xpm%\xpm_cdc\hdl\xpm_cdc.sv" ^
-  "%xpm%\xpm_fifo\simulation\xpm_fifo_tb.sv" ^
+  "%xpm%\xpm_fifo\hdl\xpm_fifo.sv" ^
   "%xpm%\xpm_memory\hdl\xpm_memory.sv"
 
 rem These two are encrypted
