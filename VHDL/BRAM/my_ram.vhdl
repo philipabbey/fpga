@@ -18,7 +18,7 @@
 -- (vcom-1236) Shared variables must be of a protected type.
 -- [Synth 8-4747] shared variables must be of a protected type
 --
--- The shared variable usage cannot be replace by a protected type as Vivado
+-- The shared variable usage cannot be replaced by a protected type as Vivado
 -- complains during synthesis.
 --
 -- [Synth 8-6750] Unsupported VHDL type protected. This is not suited for Synthesis
