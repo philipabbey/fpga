@@ -89,9 +89,9 @@ begin
                     ram(to_integer(unsigned(addra))) := dina;
                 else
                     ram_data_a <= ram(to_integer(unsigned(addra)));
-              end if;
-          end if;
-      end if;
+                end if;
+            end if;
+        end if;
     end process;
 
     process(clkb)
