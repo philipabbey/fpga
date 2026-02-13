@@ -24,8 +24,8 @@ proc uncolor_registers {} {
  
 # Colourise just the currently selected objects, and mark the ASYNC_REG registers.
 #
-# Returns a list of primitive instance names with multiple clocks that could
-# not be highlighted multiple times.
+# Returns a list of primitive instance names with multiple or no clocks that could
+# not be highlighted.
 #
 proc colour_selected_primitives_by_clock_source {{objs {}}} {
   if {[llength $objs] == 0} {
