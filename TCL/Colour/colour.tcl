@@ -88,7 +88,7 @@ proc colour_selected_primitives_by_clock_source {{objs {}}} {
       }
     } else {
       # Ignore pins when listing unhighlightable objects
-      if {[llength [get_pins {vp891_fmc300_i/test_clk/frequency_counter_0/U0/frequency_counter_regs_inst/AR[0]} -quiet]] == 0} {
+      if {[llength [get_pins $o -quiet]] == 0} {
         lappend unhighlightable $o
         puts "Unhighlightable $o"
       }
