@@ -111,7 +111,7 @@ begin
       -- Combined 8-bit result in unsigned fixed point Qm.f format where:
       --  * m = log2(data_width_g)-1
       --  * f = frac_width_g
-      log <= to_ufixed(to_slv(msb_idx_v, 4) & fraction_v, log);
+      log <= to_ufixed(to_slv(msb_idx_v, local.math_pkg.ceil_log(data_width_g, 2)) & fraction_v, log);
     end if;
   end process;
 
