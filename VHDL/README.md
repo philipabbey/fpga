@@ -207,6 +207,18 @@ VHDL solutions I keep searching the Internet for, so I've created a crib.
  * [A Crib For Formatting Strings in VHDL](https://blog.abbey1.org.uk/index.php/technology/a-crib-for-formatting-strings-in-vhdl)
 
 
+## Quick Log2() Function
+
+### Themes:
+ * Automatic scaling
+
+### Description
+I found an excellent Log2() approximation solution from the Internet. This code allows the precision to be varied by number of fractional bits and then explores how the clock speed is affect.
+
+### References:
+ * [Approximate Log2 Function](https://blog.abbey1.org.uk/index.php/technology/approximate-log2-function)
+
+
 ## Report CDC
 
 ### Themes:
