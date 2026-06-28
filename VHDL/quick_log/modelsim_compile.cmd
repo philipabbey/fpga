@@ -33,7 +33,9 @@ rem Convert back slashes to forward slashes
 vmap others %SIM:\=/%/modelsim.ini
 vcom -quiet -2008 ^
   %SRC%\quick_log2.vhdl ^
-  %SRC%\test_quick_log2.vhdl
+  %SRC%\axis_quick_log2.vhdl ^
+  %SRC%\test_quick_log2.vhdl ^
+  %SRC%\test_axis_quick_log2.vhdl
 set ec=%ERRORLEVEL%
 
 echo.
@@ -41,7 +43,8 @@ echo ========================================================
 echo To run the simulation in ModelSim:
 echo.
 echo   cd {%DEST%}
-echo   vsim work.test_quick_log2 -voptargs="+acc" -t ps
+echo   vsim work.test_quick_log2      -voptargs="+acc" -t ps
+echo   vsim work.test_axis_quick_log2 -voptargs="+acc" -t ps
 echo.
 echo ========================================================
 echo.

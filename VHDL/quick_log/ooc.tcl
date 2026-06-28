@@ -33,17 +33,11 @@ set tcu 0.035
 # Extract more precise setup and hold times using the TCL function
 # 'check_setup_hold_times $tsus $ths 1' post initial synthesis.
 
-# Kintex-7 Parts: xcku040-ffva1156-2-i and xcku060-ffva1156-2-i
+# Kintex UltraScale Part xcku025-ffva1156-2-i
 # FDRE Setup Time (Setup_FDRE_C_D) in ns (Slow Process, max delay for Setup times)
-set tsus -0.077
+set tsus -0.006
 # FDRE Hold Time (Hold_FDRE_C_D) in ns (Slow Process, min delay for Hold times)
-set ths 0.330
-
-# Zynq Part: xc7z020clg484-1
-# FDRE Setup Time (Setup_FDRE_C_D) in ns (Slow Process, max delay for Setup times)
-#set tsus 0.169
-# FDRE Hold Time (Hold_FDRE_C_D) in ns (Slow Process, min delay for Hold times)
-#set ths 0.243
+set ths 0.108
 
 # Choose these:
 #
@@ -52,7 +46,7 @@ set txs 0.008
 # Additional clock uncertainty desired for over constraining the design, set by designer choice
 set tcu_add 0.000
 
-create_clock -period 3.570 -name clk_200 [get_ports clk]
+create_clock -period 2.4 -name clk0 [get_ports clk]
 
 # Standard timing setup, allocate the device delays into the meaningful variables
 #

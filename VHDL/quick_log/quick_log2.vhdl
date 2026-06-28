@@ -40,20 +40,20 @@ library ieee;
 
 architecture rtl of quick_log2 is
 
-  type lut_type is array (0 to 2**frac_width_g-1) of std_logic_vector(frac_width_g-1 downto 0);
+  type lut_t is array (0 to 2**frac_width_g-1) of std_logic_vector(frac_width_g-1 downto 0);
 
   -- Mathematically accurate log2 LUT for a 4-bit mantissa
---  constant log2_frac_lut_c : lut_type := (
+--  constant log2_frac_lut_c : lut_t := (
 --    X"0", X"1", X"3", X"4", X"5", X"6", X"7", X"8",
 --    X"9", X"A", X"B", X"C", X"D", X"E", X"F", X"F"
 --  );
 
-  function log2_lut return lut_type is
+  function log2_lut return lut_t is
     use ieee.math_real.log2;
     use ieee.math_real.round;
-    variable ret : lut_type;
+    variable ret : lut_t;
   begin
-    for i in lut_type'range loop
+    for i in lut_t'range loop
       ret(i) := to_slv(
         integer(round(real(2**frac_width_g) * log2(real(1.0 + real(i)/real(2**frac_width_g))))),
         ret(i)'length
@@ -62,7 +62,7 @@ architecture rtl of quick_log2 is
     return ret;
   end function;
 
-  constant log2_frac_lut_c : lut_type := log2_lut;
+  constant log2_frac_lut_c : lut_t := log2_lut;
 
   function get_msb_pos(val : std_logic_vector) return integer is
   begin
