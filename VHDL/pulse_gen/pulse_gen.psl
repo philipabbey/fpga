@@ -1,0 +1,21 @@
+-------------------------------------------------------------------------------------
+--
+-- Distributed under MIT Licence
+--   See https://github.com/philipabbey/fpga/blob/main/LICENCE.
+--
+-------------------------------------------------------------------------------------
+--
+-- PSL for a basic pulse generator.
+--
+-- P A Abbey, 17 December 2024
+--
+-------------------------------------------------------------------------------------
+
+vunit pulse_gen_i(pulse_gen(rtl)) {
+  i_high  : assert (always {i}             |=> {i_d})          @rising_edge(clk);
+  -- Defining a property
+  property P1 is (always not i              -> next (not i_d)) @rising_edge(clk);
+  i_low   : assert P1;
+  -- A specific sequence
+  o_pulse : assert (always {not i and i_d} |-> {o; not o})     @falling_edge(clk);
+}
