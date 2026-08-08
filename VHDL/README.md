@@ -171,6 +171,14 @@ Creating an excessively large multiplexer component that is arbitraily pipelined
 Simple examples of working with VHDL-2008 packages. How close to inheritance-lie properties do  the new VHDL features get us? Protected types are class-like but how close?
 
 
+## Pulse Generator & PSL
+
+### Description
+A simple example RTL used to try out PSL and assertion-based verification.
+
+### References:
+ * [Assertion-based Verification in Intel's Free QuestaSim](https://blog.abbey1.org.uk/index.php/technology/assertion-based-verification-in-intel-s-free-questasim)
+
 ## PRBS
 
 ### Themes:
