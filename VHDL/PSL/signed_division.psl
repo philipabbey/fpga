@@ -1,0 +1,88 @@
+-------------------------------------------------------------------------------------
+--
+-- Distributed under MIT Licence
+--   See https://github.com/philipabbey/fpga/blob/main/LICENCE.
+--
+-------------------------------------------------------------------------------------
+--
+-- Property Specification Language (PSL) to provide the Sequential Extended Regular
+-- Expressions (SERE) that describe the behaviour of the signed division operator.
+--
+-- Reference:
+--  1. https://www.inf.pucrs.br/calazans/graduate/SDAC/PSL-v1.1.pdf
+--  2. https://www.project-veripage.com/psl_tutorial_1.php
+--  3. https://0x04.net/~mwk/vstd/ieee-1850-2010.pdf
+--
+-- P A Abbey, 7 November 2025
+--
+-------------------------------------------------------------------------------------
+--
+-- PSL Hints
+-- =========
+--
+-- '|=>': For non-overlapped implication, the first element of the consequent sequence expression
+--        is evaluated on the next clock tick.
+--
+-- '|->': For overlapped implication, if there is a match for the antecedent sequence expression,
+--        then the first element of the consequent sequence expression is evaluated on the same clock
+--        tick.
+--
+-- Liam McSherry:
+--
+--  -> checks that if the antecedent holds, then beginning in the first cycle as the antecedent the consequent holds
+-- |-> checks that if the antecedent holds, then beginning in the last cycle of the antecedent the consequent holds
+-- |=> checks that if the antecedent holds, then beginning in the cycle after the antecedent the consequent holds
+--
+
+vunit i_signed_division(signed_division(rtl)) {
+  -- Set all declarations to run on clk
+  default clock is rising_edge(clk);
+
+  ----------------------------------------------------
+  -- Reset
+  ----------------------------------------------------
+  -- Assume reset at startup only. NB. Cannot use 'restrict' here for tool support reasons.
+  initial_reset : assume {reset[+];not reset[+]};
+  reset_start   : assume (reset -> not start);
+  o_reset       : assert (always {reset} |=> {
+    (to_integer(quotient)  = 0) and
+    (to_integer(remainder) = 0) and
+    (finished              = '0')
+  });
+
+  ----------------------------------------------------
+  -- Division
+  ----------------------------------------------------
+  signal quotient_psl  : integer := 0;
+  signal remainder_psl : integer := 0;
+
+  process(clk)
+  begin
+    if rising_edge(clk) then
+      if start = '1' then
+        quotient_psl  <= to_integer(dividend)  /  to_integer(divisor);
+        remainder_psl <= to_integer(dividend) rem to_integer(divisor);
+      end if;
+    end if;
+  end process;
+
+  -- A start pulse should be only one clock cycle long, and stay low until finished
+  -- dividend'length+1 clock cycles later.
+  start_pulse : assume (always {start and not reset} |=> {
+    ((not start) and (not finished))[*7];
+    (not start) and finished
+  });
+
+  -- Never divide by zero
+  divide_by_zero  : assume (never ((to_integer(divisor) = 0) and (start = '1') and (reset = '0')));
+  -- "10..00" => "0..00" when converted to unsigned as it has one less value in the natural range.
+  maxneg_dividend : assume (never (to_integer(dividend) = -2**(dividend_width_g-1)));
+  maxneg_divisor  : assume (never (to_integer(divisor)  = -2**(divisor_width_g-1)));
+
+  -- Get the right answer when finished
+  o_div : assert always (finished and not reset -> {
+    (to_integer(quotient)  = quotient_psl) and
+    (to_integer(remainder) = remainder_psl)
+  });
+
+}
