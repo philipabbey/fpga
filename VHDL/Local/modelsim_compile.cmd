@@ -21,14 +21,16 @@ if not exist %DEST% (
   md %DEST%
 )
 
-rem vlib needs to be execute from the local directory, limited command line switches.
+rem vdel needs to be executed from the local directory, limited command line switches.
 cd /d %DEST%
-if exist local (
+if not exist modelsim.ini (
+  vmap -c
+) else if exist local (
   echo Deleting old local directory
   vdel -lib local -modelsimini ./modelsim.ini -all || rmdir /s /q local
+  rem Delete the entry from modelsim.ini.
+  vmap -del local
 )
-if exist modelsim.ini del /q modelsim.ini
-if not exist modelsim.ini vmap -c
 
 vlib local
 vmap local %DEST:\=/%/local

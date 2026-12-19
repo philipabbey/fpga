@@ -20,14 +20,14 @@ echo.
 if not exist %DEST% (
   md %DEST%
 )
-rem vlib needs to be execute from the local directory, limited command line switches.
+rem vdel needs to be executed from the local directory, limited command line switches.
 cd /d %DEST%
-if exist work (
+if not exist modelsim.ini (
+  vmap -c
+) else if exist work (
   echo Deleting old work directory
   vdel -modelsimini .\modelsim.ini -all || rmdir /s /q work
 )
-if exist modelsim.ini del /q modelsim.ini
-if not exist modelsim.ini vmap -c
 
 rem Convert back slashes to forward slashes
 vmap others %SIM:\=/%/modelsim.ini
@@ -36,6 +36,7 @@ vcom -quiet -2008 ^
   -pslfile %SRC%\signed_division.psl ^
   %SRC%\unsigned_division.vhdl ^
   %SRC%\signed_division.vhdl ^
+  %SRC%\float_division.vhdl ^
   %SRC%\test_division.vhdl
 set ec=%ERRORLEVEL%
 
